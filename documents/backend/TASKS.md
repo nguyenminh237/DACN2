@@ -1,5 +1,7 @@
 # Kế hoạch thực hiện theo task
 
+Bàn giaoGitHub: https://github.com/nguyenminh237/DACN2 nhánhmain đã pushsource; clone sạch215tests/npmcontract/types/Postman PASS. Hướng dẫn [GITHUB_HANDOFF.md](GITHUB_HANDOFF.md), bằng chứng [GITHUB_VERIFICATION.md](GITHUB_VERIFICATION.md). Mỗi người chạybackendlocal để tránh phíhosting; T11 vẫnIN_PROGRESS vì Android/URLAPI dùngchung chưa nghiệmthu.
+
 Bổ sung bàn giaoGitHub: người dùng cung cấp repo https://github.com/nguyenminh237/DACN2 để frontend clone/chạy local, chưa chi phíhosting. Đang chuẩn bị source sạch và hướng dẫn [GITHUB_HANDOFF.md](GITHUB_HANDOFF.md); trạng thái push thực tại STATE.md. T11 vẫn IN_PROGRESS cho phần Android/URL chưa nghiệm thu.
 
 Checkpoint T11 — 28/11/2026: **backend local và demo Docker PASS; T11 IN_PROGRESS**, chưa URLstaging/Android. Fullverify215tests không lỗi/skip; demo63HTTPresponses phủ31operations khớp contract1.1.0. Sửa doublecount rate limit đăng ký, thêm regression; chuẩn bị Postman31request và demo2user riêng. Xem [T11_HANDOFF.md](T11_HANDOFF.md), [T11_VERIFICATION.md](T11_VERIFICATION.md) và STATE.md. Người dùng chưa chọn server và xác nhận chưa có Android sẵn; D15 cònOPEN. Các checkpoint trước là lịch sử.

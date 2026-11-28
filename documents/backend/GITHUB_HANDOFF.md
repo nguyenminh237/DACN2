@@ -69,3 +69,5 @@ Chạy demoDocker riêng/tạo2user và smoke63responses theo [T11_HANDOFF.md](T
 ## Giới hạn bàn giao
 
 215backendtests và demoDockerlocal đãPASS ởT11. Clone mới/máyfrontend/Android/GroqCloud thật chưa được xácnhận chỉ bằng việc pushsource. Trạngtháipush/commit cụthể tại STATE.md; T11 còn thiếu nghiệmthuAndroid/URLdùngchung và không tựđánh dấuDONE vì đã cóGitHub.
+
+Source đã pushmain; clone sạch trên máybackend đã PASS215tests và npmcontract/TS/Postman. [Bằng chứng GitHub](GITHUB_VERIFICATION.md) ghi phạmvi kiểmtra; máyfrontend vàAndroid cần tựchạy theo hướngdẫn, khôngcopysecretlocal.

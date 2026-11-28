@@ -152,3 +152,7 @@ Người dùng yêu cầu trực tiếp “hãy thực hiện dùng Groq STT →
 ## T11 — phạm vi kiểm chứng ngày28/11/2026
 
 Người dùng yêu cầu tiếp tục riêng T11; chưa chọn server/nền tảng khi được hỏi deploy, xác nhận chưa có Android sẵn. D15 giữ OPEN; không coi lời hỏi là phê duyệt môi trường hoặc miễn tiêu chí URL/Android. Tiếp tục phần độc lập: regressionsecurity/concurrency, demoDockerlocal tách dev, requestcollection và checklist. T11 IN_PROGRESS cho đến khi có bằng chứng các tiêu chí còn thiếu hoặc người dùng chốt lại scope. Sửa doublecountregistration khôi phục đúng cấu hình5request/phút, không đổi ngưỡng/API/schema. JRE21/nonroot/read-only/loopback8082/volume demo riêng và PythonseedquaAPI là lựa chọn triển khai để kết quả review được; không yêu cầu chuyển cách dev hiện có.
+
+## D28 CONFIRMED — chia sẻ source GitHub để frontend chạy local
+
+Người dùng chưa muốn tốn phíhosting, yêu cầu hỗ trợ push và cung cấp repo https://github.com/nguyenminh237/DACN2. Đã chuẩn bị/push source và hướng dẫn mỗi máy tựtạo.env/MySQL/accountlocal; chưa cần server trảphí để frontend bắtđầu. Repođích hiệnpublic, được thôngbáo trướcpush; không tự đổi visibility. Khôngđưasecret/databasevolume/credentialdemo/buildcache/ZIPcũ lênrepo. Không tựcoi GitHub làAPIdeploy hoặc miễn nghiệmthuAndroid/T11; D15 giữOPEN. SourceGitđược khởi tạo đúngbackend_app/basepackage hiện có, không tạo mobileApp hoặc thaycontract.

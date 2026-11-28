@@ -1,12 +1,13 @@
 # Trạng thái thực tế — đọc trước khi tiếp tục
 
-## Bàn giao GitHub — đang chuẩn bị push theo yêu cầu người dùng
+## Bàn giao GitHub — source đã push và đối chiếu remote
 
-- Repo đích người dùng cung cấp: https://github.com/nguyenminh237/DACN2. Remote hiện chưa có branch. Đã khởi tạo Git local branchmain, thêm root.gitignore/.gitattributes; chưa ghi nhận push thành công tại checkpoint này.
-- Bộ chia sẻ gồm backend_app/source/tests/migrations/MavenWrapper/configmẫu/tools/Postman và documents/README/AGENTS/source tạo tài liệu. Loại .env/credentialdemo/target/cache/node_modules/.pdf-tools/IDEsettings/audio/privatekeys và identity-service.zip. ZIP cũ không có.env, vẫn giữ local và loại khỏiGit vì source thực đã có.
-- Thêm tools/check_shareable.py để rà file/index bằng patterns và đối chiếu credentiallocal mà không in giá trị; thêm [GITHUB_HANDOFF.md](GITHUB_HANDOFF.md) cho clone→.envlocal→JWTsecret→MySQLDocker→Swagger/ReactNative. Chưa tự tạo mobile_app hoặc thay API.
-- Người dùng chưa muốn tốn phí; chuẩn bị workflow mỗi người clone và chạy backend/database riêng. GitHub chỉ chia sẻ source, không thay URL deploy hoặc nghiệm thuAndroid củaT11.
-
+- Theo yêu cầu người dùng, source đã push lên https://github.com/nguyenminh237/DACN2, branchmain trackingorigin/main. Repo hiệnpublic; không đổi visibility. Người dùng đã đăng nhập trực tiếp qua GitCredentialManager, không cung cấp token quachat. Pushsourcecommit `98283073fd6b48ae2f76d73ab9149183a6f8a29d` thành công; gitls-remote đối chiếu bằnglocalHEAD trước khi ghi checkpoint này. Bản cập nhật tài liệu kiểm chứng được commit riêng cùng nhánh.
+- Bộ chia sẻ ban đầu261files:188backend_app/68documents/5filegốc. Sau thêm [GITHUB_VERIFICATION.md](GITHUB_VERIFICATION.md), tổng262files. Source/tests/migrations/MavenWrapper/configmẫu/tools/Postman và tài liệu được theo dõi; .env/credentialdemo/target/cache/node_modules/.pdf-tools/IDEsettings/audio/privatekeys/identity-service.zip không được track. ZIPcũ giữlocal. Chỉ .env.example/.env.demo.example có placeholder được share.
+- Root.gitignore/.gitattributes mới, MavenWrapper mode100755/LF, PS/CMDCRLF; bytesSQLmigrations giữ nguyên. tools/check_shareable.py kiểm working/index với pattern và đối chiếu credentiallocal không in giá trị; PASS. Đây là kiểm tra giới hạn, không thay thế ràsecret toàn diện.
+- Đã clone sạch từcommitlocal vào target/github-handoff-check, không copy.env/target/node_modules. Clone verify **215tests PASS (30Surefire+185Failsafe,0lỗi/skip),3phút57giây**; npmci --ignore-scripts +npmcheck/OpenAPI/TS +checkPostman PASS. SQLmigrations bằng từngbyte; không dùng.env hoặcvolumeDBdev. Testclone trên cùngmáyWindows/cachetoolchain hiện có, chưa phải máyfrontend/Linux/Android/GroqCloud.
+- [GITHUB_HANDOFF.md](GITHUB_HANDOFF.md) hướng dẫn clone→tạo.env/JWTlocal→MySQLDocker→Swagger→ReactNative, mặcđịnhvoice stub để không cầnGroqkey. README/MOBILE_HANDOFF/TASKS/DECISIONS đồng bộ. Chưa tự tạo mobile_app, không thayAPI/tiền/pom/migrations. Cấu hình Gitglobal không đổi; metadataGittrốngtạo banđầu bởi sandbox được giữbackup ởtarget, repo hoạtđộng dướiuserWindows bìnhthường.
+- Người dùng hiện chưa muốn phíhosting; GitHubclone để mỗi người chạybackendlocal là cách bàn giao trước. **T11 vẫnIN_PROGRESS**: GitHublàsourcecode, chưa làURLAPIdeploy hoặc bằng chứngReactNativeAndroid. D15staging/Android cònmở, khôngtự chuyển task.
 
 Cập nhật 28/11/2026: **T11 IN_PROGRESS — kiểm chứng backend/demo local hoàn tất; chưa deploy công khai và chưa smoke Android.** Backend thực tế `backend_app/`, contract1.1.0. Đây là checkpoint hiện hành; các phần T10 trở về trước bên dưới là lịch sử.
 
