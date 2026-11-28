@@ -1,0 +1,36 @@
+# Local credentials; only explicit placeholder templates may be shared.
+.env
+.env.*
+!.env.example
+!.env.demo.example
+http-client.env.json
+http-client.private.env.json
+*.postman_environment.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Generated builds, dependencies, local tools and execution evidence.
+**/target/
+**/node_modules/
+**/.npm-cache/
+.pdf-tools/
+**/__pycache__/
+*.py[cod]
+*.log
+
+# Editor/machine settings and the obsolete application archive.
+.vscode/
+.idea/
+*.iml
+identity-service.zip
+Thumbs.db
+.DS_Store
+
+# Personal audio recordings are not part of the source handoff.
+*.wav
+*.m4a
+*.mp3

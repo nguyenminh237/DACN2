@@ -1,0 +1,35 @@
+{
+  "name": "dacn2-api-contract",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Offline OpenAPI validation and generated mobile types; no backend runtime dependencies",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "export:postman": "node export-postman.mjs",
+    "check:postman": "node validate-postman.mjs",
+    "check:demo-runtime": "node validate-runtime-examples.mjs --demo",
+    "validate": "node validate-contract.mjs",
+    "check:auth-runtime": "node validate-runtime-examples.mjs",
+    "check:wallet-runtime": "node validate-runtime-examples.mjs --wallet",
+    "check:transaction-runtime": "node validate-runtime-examples.mjs --transaction",
+    "check:transfer-runtime": "node validate-runtime-examples.mjs --transfer",
+    "check:saving-runtime": "node validate-runtime-examples.mjs --saving",
+    "check:report-runtime": "node validate-runtime-examples.mjs --report",
+    "check:voice-runtime": "node validate-runtime-examples.mjs --voice",
+    "check:voice-stub-runtime": "node validate-runtime-examples.mjs --voice-stub",
+    "check:voice-groq-runtime": "node validate-runtime-examples.mjs --voice-groq",
+    "generate": "openapi-typescript openapi.json -o openapi.generated.ts",
+    "check:generated": "node check-generated.mjs",
+    "typecheck": "tsc --project tsconfig.json",
+    "check": "npm run validate && npm run check:generated && npm run typecheck"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

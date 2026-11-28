@@ -1,0 +1,922 @@
+{
+  "info": {
+    "name": "DACN2 backend demo — contract 1.1.0",
+    "description": "T11 handoff, 31 requests. Credentials/tokens intentionally empty. Set collection variables locally; never export populated secrets. Run the Python demo smoke for the complete automated scenario. Public deployment and Android are separate acceptance checks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "walletId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "savingsWalletId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transactionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "goalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "version",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "month",
+      "value": "2026-11",
+      "type": "string"
+    },
+    {
+      "key": "today",
+      "value": "2026-11-28",
+      "type": "string"
+    },
+    {
+      "key": "deadline",
+      "value": "2027-11-28",
+      "type": "string"
+    },
+    {
+      "key": "idempotencyKey",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "POST /api/v1/auth/register — register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "description": "Register without automatically logging in\nNo default wallet is created. Duplicate normalized email returns 409 EMAIL_ALREADY_EXISTS.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Demo User\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/auth/login — login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "description": "Create a new login session\nInvalid email/password share INVALID_CREDENTIALS. Each successful login creates a separate session. Rate limit thresholds remain configurable at T04.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/auth/refresh — refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/refresh",
+            "description": "Rotate refresh token\nNo Bearer required. Single-flight on mobile. Consumed token reuse revokes session; a lost successful response must not be blindly retried. Session absolute expiry is not extended.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/auth/logout — logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/logout",
+            "description": "Revoke current authenticated session\nNo request body; revokes only current session. Subsequent requests from it are rejected. No token appears in URL.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "item": [
+        {
+          "name": "GET /api/v1/me — getMe",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me",
+            "description": "Get profile and wallet setup flag\nGet profile and wallet setup flag\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "item": [
+        {
+          "name": "GET /api/v1/categories — listCategories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/categories",
+            "description": "List system categories\nList system categories\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "wallet",
+      "item": [
+        {
+          "name": "POST /api/v1/wallets — createWallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/wallets",
+            "description": "Create a wallet\nVND only; no ownerId, currency or computed balances accepted. openingBalance and kind cannot be changed by PATCH. Close only when balance=allocated=0; retain history. Confirmed in v1 freeze on 2026-11-18.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"BIDV\",\n  \"kind\": \"REGULAR\",\n  \"openingBalance\": \"300000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/wallets — listWallets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/wallets",
+            "description": "List wallets without pagination\nList wallets without pagination\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/wallets/{id} — getWallet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/wallets/{{walletId}}",
+            "description": "Get owned wallet\nGet owned wallet\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/v1/wallets/{id} — updateWallet",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/wallets/{{walletId}}",
+            "description": "Rename wallet with optimistic version\nRename wallet with optimistic version\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"BIDV mới\",\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/wallets/{id}/close — closeWallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/wallets/{{walletId}}/close",
+            "description": "Close an empty wallet\nRequires balance=0 and allocated=0; retain history. No hard delete.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "transaction",
+      "item": [
+        {
+          "name": "POST /api/v1/transactions — createTransaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions",
+            "description": "Create income or expense\nCreate income or expense\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletId\": \"{{walletId}}\",\n  \"type\": \"EXPENSE\",\n  \"amount\": \"50000\",\n  \"categoryCode\": \"FOOD\",\n  \"occurredOn\": \"{{today}}\",\n  \"note\": \"Ăn trưa\",\n  \"source\": \"MANUAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/transactions — listTransactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions",
+            "description": "List transactions\nOnly non-deleted records. Sort occurredOn DESC, id DESC; no arbitrary sort input. Empty list returns items=[].\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/transactions/{id} — getTransaction",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/{{transactionId}}",
+            "description": "Get owned transaction\nGet owned transaction\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/v1/transactions/{id} — updateTransaction",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/{{transactionId}}",
+            "description": "Replace transaction form fields with version\nAll form fields required, including note (nullable). source is immutable and must not be sent. Changing wallet checks old and new wallet balances atomically.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletId\": \"{{walletId}}\",\n  \"type\": \"EXPENSE\",\n  \"amount\": \"50000\",\n  \"categoryCode\": \"FOOD\",\n  \"occurredOn\": \"{{today}}\",\n  \"note\": \"Ăn trưa\",\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/v1/transactions/{id} — deleteTransaction",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/{{transactionId}}?version={{version}}",
+            "description": "Soft delete transaction with version\nInsufficient resulting available balance returns 409. A second deletion returns 404; no request body.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "saving",
+      "item": [
+        {
+          "name": "POST /api/v1/goals — createGoal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/goals",
+            "description": "Create a goal in one savings wallet\nCreate a goal in one savings wallet\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletId\": \"{{savingsWalletId}}\",\n  \"name\": \"Mua laptop\",\n  \"targetAmount\": \"20000000\",\n  \"deadline\": \"{{deadline}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/goals — listGoals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/goals",
+            "description": "List goals without pagination\nList goals without pagination\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/goals/{id} — getGoal",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/goals/{{goalId}}",
+            "description": "Get owned goal\nGet owned goal\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/v1/goals/{id} — updateGoal",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/goals/{{goalId}}",
+            "description": "Update goal form with version\nUpdate goal form with version\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mua laptop\",\n  \"targetAmount\": \"20000000\",\n  \"deadline\": \"{{deadline}}\",\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/goals/{id}/archive — archiveGoal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/goals/{{goalId}}/archive",
+            "description": "Archive a goal with zero net allocation\nArchive a goal with zero net allocation\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/goals/{id}/entries — createGoalEntry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/goals/{{goalId}}/entries",
+            "description": "Allocate or release a delta within the goal wallet\nAllocate or release a delta within the goal wallet\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"ALLOCATE\",\n  \"amount\": \"400000\",\n  \"note\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/goals/{id}/entries — listGoalEntries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/goals/{{goalId}}/entries",
+            "description": "List goal allocation history\nSort createdAt DESC, id DESC. Entries are append-only; no update/delete endpoints.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/goals/{id}/restore — restoreGoal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/goals/{{goalId}}/restore",
+            "description": "Restore an archived goal\nRequires current version and an active owned SAVINGS wallet. Clears archivedAt without changing ID, wallet, deadline, entries or balances. Past deadline remains valid and status is computed dynamically. Already active with current version is a no-op 200; stale version 409. No Idempotency-Key required.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "transfer",
+      "item": [
+        {
+          "name": "POST /api/v1/transfers — createTransfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transfers",
+            "description": "Transfer available funds between two owned wallets\nTransfer available funds between two owned wallets\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceWalletId\": \"{{walletId}}\",\n  \"destinationWalletId\": \"{{savingsWalletId}}\",\n  \"amount\": \"100000\",\n  \"occurredOn\": \"{{today}}\",\n  \"note\": \"Chuyển tiền giữa ví\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/transfers — listTransfers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transfers",
+            "description": "List transfers\nRead/create only in MVP; append-only transfers, no update/delete. Correct mistakes with a reverse transfer subject to available balance. Fixed sort: occurredOn DESC, id DESC; no client sort parameter. Confirmed in v1 freeze on 2026-11-18.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "report",
+      "item": [
+        {
+          "name": "GET /api/v1/activities — listActivities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/activities",
+            "description": "List combined income, expense and transfers\nRead model: each non-deleted transaction once, each transfer once; exclude goal allocations. Sort occurredOn DESC, createdAt DESC, kind ASC, recordId DESC. No new activity table.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/overview — getOverview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/overview?month={{month}}",
+            "description": "Get current wallet balances and selected month summary\nCurrent balances across all owned wallets (including closed history), selected month summary, and latest five live income/expense transactions across all history sorted occurredOn DESC,id DESC. Recent scope confirmed by user 2026-11-28. One consistent snapshot.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/reports/monthly — getMonthlyReport",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reports/monthly?month={{month}}",
+            "description": "Get monthly income and expense report\nGet monthly income and expense report\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "voice",
+      "item": [
+        {
+          "name": "POST /api/v1/voice/parse — parseVoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/voice/parse",
+            "description": "Parse audio into a draft only\nDraft-only endpoint. Default VOICE_PROVIDER=stub returns503 VOICE_UNAVAILABLE. Set groq with a backend-only API key for Groq STT then structured LLM extraction; backend validates and derives draft status. Live provider/account/recording quality remains unverified. WAV RIFF PCM16 little-endian mono16kHz, <=30seconds, file<=10MiB/request<=11MiB. MIME audio/wav, audio/x-wav, audio/wave. Confirmation writes separately through existing financial APIs; never auto-create a transaction.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "audio",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "walletId",
+                  "type": "text",
+                  "value": "{{walletId}}",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "GET /actuator/health — getHealth",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/actuator/health",
+            "description": "Status-only health (implemented in T01)\nPublic existing T01 health endpoint, including database readiness. It does not prove business API implementation.\nDemo requests only. Select and run individually. Use a fresh UUID v4 for each NEW create action, preserve the key on retries. Never export populated credentials/tokens."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

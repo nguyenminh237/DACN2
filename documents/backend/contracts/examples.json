@@ -1,0 +1,142 @@
+{
+  "_meta": {
+    "status": "FROZEN_CONTRACT_MOCK_ONLY",
+    "description": "Independent scenarios. No real accounts or running API.",
+    "contractVersion": "1.1.0"
+  },
+  "initialOverview": {
+    "totals": {
+      "balance": "1000000",
+      "allocated": "0",
+      "available": "1000000",
+      "currency": "VND"
+    },
+    "wallets": [
+      {
+        "id": "1",
+        "name": "BIDV",
+        "currency": "VND",
+        "openingBalance": "300000",
+        "balance": "300000",
+        "allocated": "0",
+        "available": "300000",
+        "closedAt": null,
+        "version": 0,
+        "createdAt": "2026-11-15T02:00:00Z",
+        "updatedAt": "2026-11-15T02:00:00Z",
+        "kind": "REGULAR"
+      },
+      {
+        "id": "2",
+        "name": "MB Bank",
+        "currency": "VND",
+        "openingBalance": "500000",
+        "balance": "500000",
+        "allocated": "0",
+        "available": "500000",
+        "closedAt": null,
+        "version": 0,
+        "createdAt": "2026-11-15T02:00:00Z",
+        "updatedAt": "2026-11-15T02:00:00Z",
+        "kind": "REGULAR"
+      },
+      {
+        "id": "3",
+        "name": "Tiền mặt",
+        "currency": "VND",
+        "openingBalance": "200000",
+        "balance": "200000",
+        "allocated": "0",
+        "available": "200000",
+        "closedAt": null,
+        "version": 0,
+        "createdAt": "2026-11-15T02:00:00Z",
+        "updatedAt": "2026-11-15T02:00:00Z",
+        "kind": "REGULAR"
+      },
+      {
+        "id": "4",
+        "name": "Tiết kiệm",
+        "kind": "SAVINGS",
+        "currency": "VND",
+        "openingBalance": "0",
+        "balance": "0",
+        "allocated": "0",
+        "available": "0",
+        "closedAt": null,
+        "version": 0,
+        "createdAt": "2026-11-15T02:00:00Z",
+        "updatedAt": "2026-11-15T02:00:00Z"
+      }
+    ],
+    "monthSummary": {
+      "month": "2026-11",
+      "income": "0",
+      "expense": "0",
+      "net": "0"
+    },
+    "recentTransactions": []
+  },
+  "createExpense": {
+    "headers": {
+      "Idempotency-Key": "dbcf3a20-862f-4adc-8d05-7b1df830d239"
+    },
+    "body": {
+      "walletId": "1",
+      "type": "EXPENSE",
+      "amount": "50000",
+      "categoryCode": "FOOD",
+      "occurredOn": "2026-11-15",
+      "note": "Ăn trưa",
+      "source": "MANUAL"
+    }
+  },
+  "insufficientFundsError": {
+    "code": "INSUFFICIENT_AVAILABLE_BALANCE",
+    "message": "Ví không đủ tiền khả dụng.",
+    "fieldErrors": [],
+    "traceId": "demo-trace-001"
+  },
+  "transfer": {
+    "headers": {
+      "Idempotency-Key": "92f745bb-5a1e-46a7-a17c-794df0b81ca4"
+    },
+    "body": {
+      "sourceWalletId": "2",
+      "destinationWalletId": "1",
+      "amount": "100000",
+      "occurredOn": "2026-11-15",
+      "note": "Chuyển tiền giữa ví"
+    }
+  },
+  "unknownVoiceDraft": {
+    "draftId": "b2e23204-4cfa-4e7c-b339-b350e5cc0a25",
+    "status": "NEEDS_INPUT",
+    "actionType": "UNKNOWN",
+    "transcript": "năm trăm nghìn",
+    "transaction": null,
+    "transfer": null,
+    "missingFields": [
+      "actionType"
+    ],
+    "warnings": [
+      "Cần chọn loại hoạt động trước khi nhập các thông tin còn lại."
+    ]
+  },
+  "transferVoiceDraft": {
+    "draftId": "17c2d7fb-145c-4e14-b6e5-4baa31d04c39",
+    "status": "READY",
+    "actionType": "TRANSFER",
+    "transcript": "Chuyển một trăm nghìn từ MB Bank sang Tiết kiệm",
+    "transaction": null,
+    "transfer": {
+      "sourceWalletId": "2",
+      "destinationWalletId": "4",
+      "amount": "100000",
+      "occurredOn": "2026-11-15",
+      "note": null
+    },
+    "missingFields": [],
+    "warnings": []
+  }
+}
